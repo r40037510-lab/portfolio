@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">Rayan<span>Ahmed</span></a>
+
+    <nav class="nav-menu" id="nav-menu">
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="btn btn-primary nav-cta">Hire Me</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+  <main>
+    <!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <p class="hero-tag">Hello, I'm</p>
+      <h1 class="hero-name">Rayan<span>Ahmed</span></h1>
+      <h2 class="hero-role">I'm a <span class="typed" id="typed"></span><span class="cursor"></span></h2>
+      <p class="hero-text">
+        A self-taught student building a better future one skill at a time.
+        I design and develop clean, responsive websites, and I'm growing in
+        Python, AI and video editing.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="cv.pdf" download class="btn btn-outline">Download CV</a>
+      </div>
+
+      <div class="socials">
+        <a href="https://github.com/r40037510-lab" target="_blank" rel="noopenner noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/rayan-ahmed" target="_blank" rel="noopenner noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@rayanahmed" target="_blank" rel="noopenner noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://www.instagram.com/rayan_ahmed" target="_blank" rel="noopenner noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <div class="photo-frame">
+        <i class="fa-solid fa-user placeholder-icon"></i>
+        <img src="images/profile.jpg" alt="Your Name" onerror="this.style.display='none'">
+      </div>
+      <div class="chip chip-1"><i class="fa-solid fa-code"></i> Web Dev</div>
+      <div class="chip chip-2"><i class="fa-solid fa-palette"></i> Design</div>
+      <div class="chip chip-3"><i class="fa-brands fa-python"></i> Python</div>
+    </div>
+  </div>
+</section>
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <p class="section-tag">About Me</p>
+      <h2 class="section-title">Learning, building and <span>levelling up</span></h2>
+    </div>
+
+    <div class="about-grid">
+
+      <!-- left: text -->
+      <div class="about-text">
+        <p class="reveal reveal-left">
+          I'm a self-taught student who learns by building. Web development is where
+          I'm strongest, and I'm refining it with every project I make.
+        </p>
+        <p class="reveal reveal-left" style="--delay: 0.1s">
+          Alongside it I'm learning Python, AI models, graphic design and video
+          editing, because I want to build a skill set that turns ideas into real
+          products.
+        </p>
+
+        <ul class="info-list reveal reveal-left" style="--delay: 0.2s">
+          <li><span>Name:</span> Your Name</li>
+          <li><span>Location:</span> Your City</li>
+          <li><span>Study:</span> Self-taught</li>
+          <li><span>Status:</span> Open to freelance</li>
+        </ul>
+
+        <div class="reveal reveal-left" style="--delay: 0.3s">
+          <a href="#contact" class="btn btn-primary">Let's Work Together</a>
+        </div>
+      </div>
+
+      <!-- right: skill bars -->
+      <div class="skills-card reveal reveal-right">
+        <h3>My Skills</h3>
+
+        <div class="skill">
+          <div class="skill-top">
+            <span>Web Development</span>
+            <span data-count="80" data-suffix="%" data-delay="400">0%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" style="--level: 80%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-top">
+            <span>Graphic Design</span>
+            <span data-count="60" data-suffix="%" data-delay="400">0%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" style="--level: 60%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-top">
+            <span>Python</span>
+            <span data-count="50" data-suffix="%" data-delay="400">0%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" style="--level: 50%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-top">
+            <span>AI Models</span>
+            <span data-count="35" data-suffix="%" data-delay="400">0%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" style="--level: 35%"></div></div>
+        </div>
+
+        <div class="skill">
+          <div class="skill-top">
+            <span>Video Editing (DaVinci)</span>
+            <span data-count="30" data-suffix="%" data-delay="400">0%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" style="--level: 30%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- stats -->
+    <div class="stats">
+      <div class="stat reveal">
+        <h3 data-count="5" data-suffix="+">0</h3>
+        <p>Projects Built</p>
+      </div>
+      <div class="stat reveal" style="--delay: 0.12s">
+        <h3 data-count="5">0</h3>
+        <p>Skills Learning</p>
+      </div>
+      <div class="stat reveal" style="--delay: 0.24s">
+        <h3 data-count="500" data-suffix="+">0</h3>
+        <p>Hours of Practice</p>
+      </div>
+      <div class="stat reveal" style="--delay: 0.36s">
+        <h3 data-count="2">0</h3>
+        <p>Years Learning</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+    <!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <p class="section-tag">My Work</p>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+    </div>
+
+    <!-- filter buttons -->
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+      <button class="filter-btn" data-filter="design">Design</button>
+      <button class="filter-btn" data-filter="python">Python</button>
+    </div>
+
+    <div class="project-grid">
+
+      <!-- 1. AstraAnime (live: has the hover buttons) -->
+      <div class="project-item reveal" data-category="web">
+        <article class="project-card">
+          <div class="project-thumb thumb-1">
+            <!-- replace the icon with your screenshot:
+                 <img src="images/astraanime.jpg" alt="AstraAnime website"> -->
+            <i class="fa-solid fa-film thumb-icon"></i>
+            <span class="project-badge">Live</span>
+            <div class="project-overlay">
+              <a href="#" class="icon-btn" aria-label="View live site"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="https://github.com/r40037510-lab/my-project" class="icon-btn" aria-label="View source code"><i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+          <div class="project-info">
+            <span class="project-cat">Web Development</span>
+            <h3>AstraAnime</h3>
+            <p>An anime-themed landing page and my first practice website, built with HTML, CSS and JavaScript.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 2. Restaurant website (in progress) -->
+      <div class="project-item reveal" data-category="web" style="--delay: 0.12s">
+        <article class="project-card">
+          <div class="project-thumb thumb-2">
+            <i class="fa-solid fa-utensils thumb-icon"></i>
+            <span class="project-badge">In Progress</span>
+          </div>
+          <div class="project-info">
+            <span class="project-cat">Web Development</span>
+            <h3>Restaurant Website</h3>
+            <p>A complete front-end restaurant website, currently being built with HTML, CSS and JavaScript.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3. This portfolio -->
+      <div class="project-item reveal" data-category="web" style="--delay: 0.24s">
+        <article class="project-card">
+          <div class="project-thumb thumb-3">
+            <i class="fa-solid fa-laptop-code thumb-icon"></i>
+            <span class="project-badge">In Progress</span>
+          </div>
+          <div class="project-info">
+            <span class="project-cat">Web Development</span>
+            <h3>This Portfolio</h3>
+            <p>Dark navy and burgundy theme with scroll animations, skill bars and a filterable project grid.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4. Design placeholder -->
+      <div class="project-item reveal" data-category="design">
+        <article class="project-card">
+          <div class="project-thumb thumb-4">
+            <i class="fa-solid fa-pen-nib thumb-icon"></i>
+            <span class="project-badge">Coming Soon</span>
+          </div>
+          <div class="project-info">
+            <span class="project-cat">Graphic Design</span>
+            <h3>Design Project</h3>
+            <p>Posters, logos and branding work will be added here as I build my design portfolio.</p>
+            <div class="tags"><span>Design</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 5. Python placeholder -->
+      <div class="project-item reveal" data-category="python" style="--delay: 0.12s">
+        <article class="project-card">
+          <div class="project-thumb thumb-5">
+            <i class="fa-brands fa-python thumb-icon"></i>
+            <span class="project-badge">Coming Soon</span>
+          </div>
+          <div class="project-info">
+            <span class="project-cat">Python</span>
+            <h3>Python Project</h3>
+            <p>My first Python and AI projects will live here as I finish them.</p>
+            <div class="tags"><span>Python</span></div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+    <!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <p class="section-tag">What I Do</p>
+      <h2 class="section-title">My <span>Services</span></h2>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service-item reveal">
+        <article class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+          <h3>Web Development</h3>
+          <p>Clean, fast and responsive websites for portfolios, businesses and landing pages.</p>
+          <ul class="service-list">
+            <li>Responsive layouts</li>
+            <li>Smooth animations</li>
+            <li>Clean HTML, CSS and JavaScript</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="service-item reveal" style="--delay: 0.12s">
+        <article class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-pen-nib"></i></div>
+          <h3>Graphic Design</h3>
+          <p>Eye-catching visuals that make your brand and content stand out.</p>
+          <ul class="service-list">
+            <li>Posters and social posts</li>
+            <li>Logos and branding</li>
+            <li>YouTube thumbnails</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="service-item reveal" style="--delay: 0.24s">
+        <article class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-film"></i></div>
+          <h3>Video Editing</h3>
+          <p>Smooth, well-paced edits with colour grading and effects.</p>
+          <ul class="service-list">
+            <li>YouTube and anime edits</li>
+            <li>Colour grading in DaVinci Resolve</li>
+            <li>Titles and transitions</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="service-item reveal" style="--delay: 0.36s">
+        <article class="service-card">
+          <div class="service-icon"><i class="fa-brands fa-python"></i></div>
+          <h3>Python &amp; Automation</h3>
+          <p>Simple scripts and tools that save time on repetitive work.</p>
+          <ul class="service-list">
+            <li>Small automation scripts</li>
+            <li>Data handling</li>
+            <li>AI-powered mini projects</li>
+          </ul>
+        </article>
+      </div>
+
+    </div>
+
+    <!-- PROCESS -->
+    <h3 class="process-title reveal">How I Work</h3>
+
+    <div class="process-steps reveal-trigger">
+      <div class="process-line"></div>
+
+      <div class="process-step" style="--i: 1">
+        <div class="step-num">01</div>
+        <h4>Discuss</h4>
+        <p>We talk about your goals, your audience and your ideas.</p>
+      </div>
+
+      <div class="process-step" style="--i: 2">
+        <div class="step-num">02</div>
+        <h4>Design</h4>
+        <p>I plan the layout, colours and style before writing any code.</p>
+      </div>
+
+      <div class="process-step" style="--i: 3">
+        <div class="step-num">03</div>
+        <h4>Build</h4>
+        <p>I turn the design into a clean, responsive website.</p>
+      </div>
+
+      <div class="process-step" style="--i: 4">
+        <div class="step-num">04</div>
+        <h4>Launch</h4>
+        <p>I test it on every device, fix the details and go live.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEARNING JOURNEY -->
+<section class="journey" id="journey" data-nav="about">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <p class="section-tag">My Path</p>
+      <h2 class="section-title">My Learning <span>Journey</span></h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-line"><div class="timeline-fill"></div></div>
+
+      <div class="timeline-item left" data-status="done">
+        <span class="timeline-dot"></span>
+        <div class="timeline-body reveal reveal-left">
+          <div class="timeline-card">
+            <span class="timeline-status">Done</span>
+            <h3>Web Development Basics</h3>
+            <p>Completed a web development course and started building real pages.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right" data-status="done">
+        <span class="timeline-dot"></span>
+        <div class="timeline-body reveal reveal-right">
+          <div class="timeline-card">
+            <span class="timeline-status">Done</span>
+            <h3>First Practice Website</h3>
+            <p>Built AstraAnime, an anime landing page, and put it online.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item left" data-status="now">
+        <span class="timeline-dot"></span>
+        <div class="timeline-body reveal reveal-left">
+          <div class="timeline-card">
+            <span class="timeline-status">Learning Now</span>
+            <h3>Python &amp; AI Models</h3>
+            <p>Learning Python and how AI models work, starting from the basics.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right" data-status="now">
+        <span class="timeline-dot"></span>
+        <div class="timeline-body reveal reveal-right">
+          <div class="timeline-card">
+            <span class="timeline-status">In Progress</span>
+            <h3>Real Projects</h3>
+            <p>Building this portfolio and a complete restaurant website.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item left" data-status="next">
+        <span class="timeline-dot"></span>
+        <div class="timeline-body reveal reveal-left">
+          <div class="timeline-card">
+            <span class="timeline-status">Up Next</span>
+            <h3>Design &amp; Video Editing</h3>
+            <p>Graphic design, plus DaVinci Resolve for my anime YouTube channel.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right" data-status="goal">
+        <span class="timeline-dot"></span>
+        <div class="timeline-body reveal reveal-right">
+          <div class="timeline-card">
+            <span class="timeline-status">Goal</span>
+            <h3>First Clients</h3>
+            <p>Take on freelance projects and keep upgrading my skills.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <p class="section-tag">Contact</p>
+      <h2 class="section-title">Let's Work <span>Together</span></h2>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- left: info -->
+      <div class="contact-info">
+        <h3 class="reveal reveal-left">Have a project in mind?</h3>
+        <p class="reveal reveal-left" style="--delay: 0.1s">
+          Send me a message about your idea and I'll get back to you as soon as I can.
+        </p>
+
+        <div class="info-item reveal reveal-left" style="--delay: 0.15s">
+          <a href="mailto:you@example.com" class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <h4>Email</h4>
+              <span>you@example.com</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="info-item reveal reveal-left" style="--delay: 0.25s">
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h4>Location</h4>
+              <span>Your City, Country</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-item reveal reveal-left" style="--delay: 0.35s">
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <h4>Availability</h4>
+              <span>Open to freelance projects</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="socials reveal reveal-left" style="--delay: 0.45s">
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- right: form -->
+      <div class="contact-form-card reveal reveal-right">
+        <form id="contactForm" novalidate>
+
+          <div class="form-group">
+            <div class="field">
+              <input type="text" id="name" name="name" placeholder=" " autocomplete="name">
+              <label for="name">Your Name</label>
+            </div>
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <div class="field">
+              <input type="email" id="email" name="email" placeholder=" " autocomplete="email">
+              <label for="email">Your Email</label>
+            </div>
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <div class="field">
+              <input type="text" id="subject" name="subject" placeholder=" ">
+              <label for="subject">Subject</label>
+            </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
