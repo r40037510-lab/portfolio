@@ -10,7 +10,7 @@ window.addEventListener('scroll', handleNavbarScroll);
 handleNavbarScroll(); // run once on load, in case the page refreshes mid-scroll
 
 // ========== TYPING EFFECT ==========
-const roles = ['Web Developer', 'Graphic Designer', 'Python Learner', 'Video Editor'];
+const roles = ['Frontend Web Developer', ' Canva Graphic Designer', 'Python Learner'];
 const typedEl = document.getElementById('typed');
 
 let roleIndex = 0;
