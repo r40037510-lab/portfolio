@@ -1029,6 +1029,46 @@ button:focus-visible {
   color: var(--rose);
 }
 
+/* ========== "COMING SOON" BADGE ========== */
+/* ".service-card > .service-badge" is used so it beats the ".service-card > *" rule above */
+.service-card > .service-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rose);
+  background: rgba(122, 18, 48, 0.25);
+  border: 1px dashed rgba(217, 72, 111, 0.5);
+}
+
+/* small blinking dot inside the badge */
+.service-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+/* soften the unfinished cards slightly so the live ones stand out */
+.service-card.soon .service-icon,
+.service-card.soon h3 {
+  opacity: 0.75;
+}
+.service-card.soon:hover .service-icon,
+.service-card.soon:hover h3 {
+  opacity: 1;
+}
+
 /* ========== PROCESS ========== */
 .process-title {
   text-align: center;
@@ -1428,6 +1468,16 @@ button:focus-visible {
   box-shadow: 0 0 0 4px rgba(217, 72, 111, 0.15);
 }
 
+/* keep the dark look when Chrome autofills a field */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--white);
+  caret-color: var(--white);
+  -webkit-box-shadow: 0 0 0 1000px #141f45 inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 /* floating label: sits inside the field, moves up when focused or filled */
 .field label {
   position: absolute;
@@ -1606,6 +1656,14 @@ button:focus-visible {
   to { width: 100%; }
 }
 
+/* backup: hide the loader after 6s even if JavaScript fails */
+.preloader {
+  animation: preloaderBackup 0.6s ease 6s forwards;
+}
+@keyframes preloaderBackup {
+  to { opacity: 0; visibility: hidden; }
+}
+
 /* lock scrolling and hold the hero animations until loading is done */
 body:not(.loaded) {
   overflow: hidden;
@@ -1723,4 +1781,13 @@ body:not(.loaded) .hero-photo {
 
 .placeholder:nth-child(even) {
   background: var(--navy-900);
+}
+
+/* hidden spam trap */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
