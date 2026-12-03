@@ -1,16 +1,85 @@
+// =====================================================
+//  PORTFOLIO: script.js  (complete, in the correct order)
+// =====================================================
+
 // ========== NAVBAR: change style on scroll ==========
 const navbar = document.getElementById('navbar');
 
 function handleNavbarScroll() {
-  // adds the "scrolled" class after scrolling 50px, removes it when back at the top
   navbar.classList.toggle('scrolled', window.scrollY > 50);
 }
 
 window.addEventListener('scroll', handleNavbarScroll);
-handleNavbarScroll(); // run once on load, in case the page refreshes mid-scroll
+handleNavbarScroll();
+
+// ========== PRELOADER (kept at the TOP so a bug below can never trap the page) ==========
+const preloader = document.getElementById('preloader');
+const pageStart = performance.now();
+let preloaderDone = false;
+
+function hidePreloader() {
+  if (preloaderDone) return;
+  preloaderDone = true;
+
+  // show the loader for at least 1.2s so the animation is seen
+  const wait = Math.max(1200 - (performance.now() - pageStart), 0);
+
+  setTimeout(() => {
+    if (preloader) preloader.classList.add('hide');
+    document.body.classList.add('loaded'); // unlocks scrolling and starts the hero animations
+    typeEffect();                          // start the typing effect now
+  }, wait);
+}
+
+if (document.readyState === 'complete') {
+  hidePreloader();
+} else {
+  window.addEventListener('load', hidePreloader);
+}
+setTimeout(hidePreloader, 5000); // safety net: never get stuck on a slow connection
+
+// ========== MOBILE MENU ==========
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+
+function closeMenu() {
+  navMenu.classList.remove('open');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = ''; // allow page scrolling again
+}
+
+hamburger.addEventListener('click', () => {
+  const isOpen = navMenu.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+  hamburger.setAttribute('aria-expanded', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : ''; // lock scroll while the menu is open
+});
+
+// close the menu when a link is clicked or Escape is pressed
+navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeMenu();
+});
+
+// ========== ACTIVE LINK ON SCROLL (scroll-spy) ==========
+const sections = document.querySelectorAll('main section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + (entry.target.dataset.nav || entry.target.id));
+      });
+    }
+  });
+}, { rootMargin: '-50% 0px -50% 0px' }); // only counts a section when it crosses the middle of the screen
+
+sections.forEach(section => spy.observe(section));
 
 // ========== TYPING EFFECT ==========
-const roles = ['Frontend Web Developer', ' Canva Graphic Designer', 'Python Learner'];
+const roles = ['Frontend Web Developer', 'Canva Graphic Designer', 'Python Learner'];
 const typedEl = document.getElementById('typed');
 
 let roleIndex = 0;
@@ -161,31 +230,15 @@ window.addEventListener('scroll', updateTimeline, { passive: true });
 window.addEventListener('resize', updateTimeline);
 updateTimeline();
 
-// ========== PRELOADER ==========
-const preloader = document.getElementById('preloader');
-const pageStart = performance.now();
-let preloaderDone = false;
+// ========== TESTIMONIALS SLIDER ==========
+const slider = document.getElementById('slider');
+const sliderTrack = document.getElementById('sliderTrack');
+const slides = document.querySelectorAll('.slide');
+const dotsWrap = document.getElementById('sliderDots');
 
-function hidePreloader() {
-  if (preloaderDone) return;
-  preloaderDone = true;
-
-  // show the loader for at least 1.2s so the animation is seen
-  const wait = Math.max(1200 - (performance.now() - pageStart), 0);
-
-  setTimeout(() => {
-    preloader.classList.add('hide');
-    document.body.classList.add('loaded'); // unlocks scrolling and starts the hero animations
-    typeEffect();                          // start the typing effect now
-  }, wait);
-}
-
-if (document.readyState === 'complete') {
-  hidePreloader();
-} else {
-  window.addEventListener('load', hidePreloader);
-}
-setTimeout(hidePreloader, 5000); // safety net: never get stuck on a slow connection
+let current = 0;
+let autoplay;
+let paused = false;
 
 // build one dot per slide
 slides.forEach((_, i) => {
@@ -233,12 +286,15 @@ slider.addEventListener('touchend', e => {
 goTo(0);
 startAutoplay();
 
-// ========== CONTACT FORM VALIDATION ==========
+// ========== CONTACT FORM (validation + real sending) ==========
+const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'; // paste your Formspree link here
+
 const contactForm = document.getElementById('contactForm');
-const formInputs = contactForm.querySelectorAll('input, textarea');
+const formInputs = contactForm.querySelectorAll('input:not(.hp), textarea'); // .hp = hidden spam trap
 const submitBtn = document.getElementById('submitBtn');
 const btnText = document.getElementById('btnText');
 const formSuccess = document.getElementById('formSuccess');
+const formError = document.getElementById('formError');
 const charCount = document.getElementById('charCount');
 
 // one rule per field: returns an error message, or '' when the value is fine
@@ -279,11 +335,13 @@ document.getElementById('message').addEventListener('input', e => {
   charCount.textContent = e.target.value.length + ' / 500';
 });
 
-contactForm.addEventListener('submit', e => {
+contactForm.addEventListener('submit', async e => {
   e.preventDefault();
+  formSuccess.classList.remove('show');
+  formError.classList.remove('show');
 
+  // 1. validate every field
   let firstInvalid = null;
-
   formInputs.forEach(input => {
     input.dataset.touched = 'true';
     if (!validateField(input)) {
@@ -294,19 +352,32 @@ contactForm.addEventListener('submit', e => {
       group.classList.add('shake');
     }
   });
-
   if (firstInvalid) {
     firstInvalid.focus();
     return;
   }
 
-  // all fields are valid: show the "sending" state
+  // 2. a bot filled the hidden field: pretend it worked, send nothing
+  if (contactForm.elements._gatcha?.value) {
+    contactForm.reset();
+    return;
+  }
+
+  // 3. "sending" state
   submitBtn.disabled = true;
   submitBtn.classList.add('sending');
   btnText.textContent = 'Sending...';
 
-  // TODO: replace this setTimeout with a real request when you go live
-  setTimeout(() => {
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      body: new FormData(contactForm),
+      headers: { Accept: 'application/json' }
+    });
+
+    if (!response.ok) throw new Error('Request failed');
+
+    // success: clear the form and show the green message
     contactForm.reset();
     formInputs.forEach(input => {
       delete input.dataset.touched;
@@ -314,36 +385,18 @@ contactForm.addEventListener('submit', e => {
     });
     charCount.textContent = '0 / 500';
 
+    formSuccess.classList.add('show');
+    setTimeout(() => formSuccess.classList.remove('show'), 6000);
+  } catch (err) {
+    // failed (no internet, wrong endpoint, etc.): keep the text so nothing is lost
+    formError.classList.add('show');
+    setTimeout(() => formError.classList.remove('show'), 6000);
+  } finally {
     submitBtn.disabled = false;
     submitBtn.classList.remove('sending');
     btnText.textContent = 'Send Message';
-
-    formSuccess.classList.add('show');
-    setTimeout(() => formSuccess.classList.remove('show'), 6000);
-  }, 1500);
+  }
 });
-
-// close the menu when a link is clicked or Escape is pressed
-navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeMenu();
-});
-
-// ========== ACTIVE LINK ON SCROLL (scroll-spy) ==========
-const sections = document.querySelectorAll('main section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
-
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + (entry.target.dataset.nav || entry.target.id));  
-      });
-    }
-  });
-}, { rootMargin: '-50% 0px -50% 0px' }); // only counts a section when it crosses the middle of the screen
-
-sections.forEach(section => spy.observe(section));
 
 // ========== SCROLL PROGRESS BAR + BACK TO TOP ==========
 const scrollProgress = document.getElementById('scrollProgress');
