@@ -340,31 +340,32 @@
       </div>
 
       <div class="service-item reveal" style="--delay: 0.24s">
-        <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-film"></i></div>
-          <h3>Video Editing</h3>
-          <p>Smooth, well-paced edits with colour grading and effects.</p>
-          <ul class="service-list">
-            <li>YouTube and anime edits</li>
-            <li>Colour grading in DaVinci Resolve</li>
-            <li>Titles and transitions</li>
-          </ul>
-        </article>
-      </div>
+  <article class="service-card soon">
+    <span class="service-badge">Coming Soon</span>
+    <div class="service-icon"><i class="fa-solid fa-film"></i></div>
+    <h3>Video Editing</h3>
+    <p>Smooth, well-paced edits with colour grading and effects.</p>
+    <ul class="service-list">
+      <li>YouTube and anime edits</li>
+      <li>Colour grading in DaVinci Resolve</li>
+      <li>Titles and transitions</li>
+    </ul>
+  </article>
+</div>
 
-      <div class="service-item reveal" style="--delay: 0.36s">
-        <article class="service-card">
-          <div class="service-icon"><i class="fa-brands fa-python"></i></div>
-          <h3>Python &amp; Automation</h3>
-          <p>Simple scripts and tools that save time on repetitive work.</p>
-          <ul class="service-list">
-            <li>Small automation scripts</li>
-            <li>Data handling</li>
-            <li>AI-powered mini projects</li>
-          </ul>
-        </article>
-      </div>
-
+<div class="service-item reveal" style="--delay: 0.36s">
+  <article class="service-card soon">
+    <span class="service-badge">Coming Soon</span>
+    <div class="service-icon"><i class="fa-brands fa-python"></i></div>
+    <h3>Python &amp; Automation</h3>
+    <p>Simple scripts and tools that save time on repetitive work.</p>
+    <ul class="service-list">
+      <li>Small automation scripts</li>
+      <li>Data handling</li>
+      <li>AI-powered mini projects</li>
+    </ul>
+  </article>
+</div>
     </div>
 
     <!-- PROCESS -->
@@ -540,31 +541,61 @@
         </div>
       </div>
 
-      <!-- right: form -->
-      <div class="contact-form-card reveal reveal-right">
-        <form id="contactForm" novalidate>
+     <form id="contactForm" action="https://formspree.io/f/mppdvyld" method="POST" novalidate>
 
-          <div class="form-group">
-            <div class="field">
-              <input type="text" id="name" name="name" placeholder=" " autocomplete="name">
-              <label for="name">Your Name</label>
-            </div>
-            <span class="error-msg"></span>
-          </div>
+  <!-- hidden spam trap: leave it empty -->
+  <input type="text" name="_gatcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-          <div class="form-group">
-            <div class="field">
-              <input type="email" id="email" name="email" placeholder=" " autocomplete="email">
-              <label for="email">Your Email</label>
-            </div>
-            <span class="error-msg"></span>
-          </div>
+  <div class="form-group">
+    <div class="field">
+      <input type="text" id="name" name="name" placeholder=" " autocomplete="name">
+      <label for="name">Your Name</label>
+    </div>
+    <span class="error-msg"></span>
+  </div>
 
-          <div class="form-group">
-            <div class="field">
-              <input type="text" id="subject" name="subject" placeholder=" ">
-              <label for="subject">Subject</label>
-            </div>
+  <div class="form-group">
+    <div class="field">
+      <input type="email" id="email" name="email" placeholder=" " autocomplete="email">
+      <label for="email">Your Email</label>
+    </div>
+    <span class="error-msg"></span>
+  </div>
+
+  <div class="form-group">
+    <div class="field">
+      <input type="text" id="subject" name="subject" placeholder=" ">
+      <label for="subject">Subject</label>
+    </div>
+    <span class="error-msg"></span>
+  </div>
+
+  <div class="form-group">
+    <div class="field">
+      <textarea id="message" name="message" placeholder=" " maxlength="500"></textarea>
+      <label for="message">Your Message</label>
+      <span class="char-count" id="charCount">0 / 500</span>
+    </div>
+    <span class="error-msg"></span>
+  </div>
+
+  <!-- SEND BUTTON -->
+  <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
+    <span id="btnText">Send Message</span>
+    <i class="fa-solid fa-paper-plane"></i>
+  </button>
+
+  <p class="form-success" id="formSuccess" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    Thanks! Your message has been sent.
+  </p>
+
+  <p class="form-success form-error" id="formError" aria-live="polite">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    Something went wrong. Please try again or email me directly.
+  </p>
+
+</form>
   </main>
 
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
